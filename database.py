@@ -70,3 +70,12 @@ def search_assets(kategori_cari, kata_kunci):
     assets = conn.execute(query, ('%' + kata_kunci + '%',)).fetchall()
     conn.close()
     return assets
+
+# 6. Fungsi Reset ID Database (Fungsi Tambahan)
+# Opsional: Digunakan jika ingin menghapus SEMUA data dan mulai dari ID 1 lagi
+def reset_tabel_aset():
+    conn = get_db_connection()
+    conn.execute('DELETE FROM assets') # Hapus semua isi data aset
+    conn.execute("DELETE FROM sqlite_sequence WHERE name='assets'") # Reset hitungan ID ke 0
+    conn.commit()
+    conn.close()
