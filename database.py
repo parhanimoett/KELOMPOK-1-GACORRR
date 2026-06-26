@@ -1,16 +1,12 @@
 import sqlite3
 
-# ==========================================
-# MODUL DATABASE LAB-ASSET
-# ==========================================
-
-# 1. Fungsi Koneksi Database
+# Fungsi Koneksi Database
 def get_db_connection():
     conn = sqlite3.connect('lab_asset.db')
     conn.row_factory = sqlite3.Row
     return conn
 
-# 2. Fungsi Inisialisasi Database (Buat tabel & user default)
+# Fungsi Inisialisasi Database (Buat tabel & user default)
 def init_db():
     conn = get_db_connection()
     conn.execute('''CREATE TABLE IF NOT EXISTS users (
@@ -22,7 +18,6 @@ def init_db():
                         nama_barang TEXT, kategori TEXT, jumlah_total INTEGER, 
                         kondisi_baik INTEGER, kondisi_rusak INTEGER, lokasi TEXT)''')
     
-    # Input user default jika masih kosong
     cur = conn.cursor()
     cur.execute('SELECT * FROM users')
     if not cur.fetchall():
@@ -71,8 +66,8 @@ def search_assets(kategori_cari, kata_kunci):
     conn.close()
     return assets
 
+
 # 6. Fungsi Reset ID Database (Fungsi Tambahan)
-# Opsional: Digunakan jika ingin menghapus SEMUA data dan mulai dari ID 1 lagi
 def reset_tabel_aset():
     conn = get_db_connection()
     conn.execute('DELETE FROM assets') # Hapus semua isi data aset
